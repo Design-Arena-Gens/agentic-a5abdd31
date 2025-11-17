@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloud Formation & Cloud Radiative Effects</title>
+  <meta name="description" content="Research explainer on cloud formation processes and how clouds modulate solar radiation and Earth's energy balance, with interactive visualizations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%2300bcd4'/></svg>">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">??</span>
+        <h1>Clouds & Solar Radiation</h1>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#formation">Formation</a>
+        <a href="#types">Cloud Types</a>
+        <a href="#radiation">Radiation</a>
+        <a href="#interactive">Interactive</a>
+        <a href="#references">References</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>How clouds form ? and how they shape Earth?s energy balance</h2>
+      <p>
+        Clouds are central to climate: they reflect incoming sunlight (shortwave) and trap outgoing heat (longwave).
+        Their net effect depends on altitude, optical thickness, microphysics, and coverage.
+      </p>
+    </section>
+
+    <section id="formation" class="card">
+      <h3>Cloud Formation</h3>
+      <ul class="keypoints">
+        <li><strong>Adiabatic cooling</strong>: Air rises ? expands ? cools to the dew point.</li>
+        <li><strong>Condensation nuclei</strong>: Aerosols (sea salt, dust, sulfates) enable droplet formation.</li>
+        <li><strong>Supersaturation & microphysics</strong>: K?hler theory balances curvature and solute effects.</li>
+        <li><strong>Vertical motion drivers</strong>: Convection, orographic lift, and frontal systems.</li>
+        <li><strong>Phase</strong>: Liquid, mixed-phase, or ice, depending on temperature and humidity.</li>
+      </ul>
+      <p>
+        As moist air cools, relative humidity increases until condensation begins on cloud condensation nuclei (CCN).
+        Droplet growth proceeds via diffusion, collision?coalescence (warm clouds), and the Bergeron?Findeisen process (ice).
+      </p>
+    </section>
+
+    <section id="types" class="card">
+      <h3>Cloud Types and Radiative Tendencies</h3>
+      <div class="grid two">
+        <div>
+          <h4>Low, optically thick (e.g., stratocumulus)</h4>
+          <p>
+            High albedo ? strong <em>shortwave cooling</em>. Small greenhouse effect. Net effect typically cooling.
+          </p>
+        </div>
+        <div>
+          <h4>High, optically thin (e.g., cirrus)</h4>
+          <p>
+            Modest albedo ? weak shortwave cooling, but strong <em>longwave warming</em> by trapping IR. Net effect often warming.
+          </p>
+        </div>
+      </div>
+      <p>
+        The <strong>Cloud Radiative Effect (CRE)</strong> is the change in Earth?s radiative fluxes due to clouds.
+        Shortwave CRE is typically negative (cooling), while longwave CRE is positive (warming). The net CRE is their sum.
+      </p>
+    </section>
+
+    <section id="radiation" class="card">
+      <h3>Shortwave vs Longwave: A Simplified Energy View</h3>
+      <div class="grid two">
+        <div>
+          <p>
+            The globally-averaged incoming solar power at the top of the atmosphere is about 340 W?m?? (solar constant ~1361 W?m?? divided by 4).
+            Clouds increase planetary albedo, reducing shortwave absorption. Conversely, clouds absorb and re-emit longwave radiation, warming the surface-atmosphere system.
+          </p>
+          <ul class="keypoints">
+            <li><strong>SW absorption</strong>: (1 ? ?) ? 340 W?m??</li>
+            <li><strong>LW trapping</strong>: Parameterized by cloud fraction and emissivity</li>
+            <li><strong>Net CRE</strong>: CRE_SW + CRE_LW</li>
+          </ul>
+        </div>
+        <div>
+          <canvas id="creChart" aria-label="Cloud radiative effect chart" role="img"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="interactive" class="card">
+      <h3>Interactive: Explore Cloud Cover and Type</h3>
+      <div class="controls">
+        <label for="cover">Cloud cover: <span id="coverVal">50</span>%</label>
+        <input id="cover" type="range" min="0" max="100" value="50" />
+
+        <label for="ctype">Cloud type</label>
+        <select id="ctype">
+          <option value="low_thick">Low, thick (stratocumulus)</option>
+          <option value="mid">Mid-level (altostratus)</option>
+          <option value="high_thin">High, thin (cirrus)</option>
+        </select>
+      </div>
+      <div class="grid two">
+        <div>
+          <h4>Computed Fluxes</h4>
+          <ul class="fluxes">
+            <li>SW CRE: <strong><span id="swCre">?</span></strong> W?m??</li>
+            <li>LW CRE: <strong><span id="lwCre">?</span></strong> W?m??</li>
+            <li>Net CRE: <strong><span id="netCre">?</span></strong> W?m??</li>
+            <li>Absorbed SW at TOA: <strong><span id="swAbs">?</span></strong> W?m??</li>
+          </ul>
+        </div>
+        <div>
+          <canvas id="barsChart" aria-label="Bar chart of CRE components" role="img"></canvas>
+        </div>
+      </div>
+      <p class="disclaimer">
+        This is a pedagogical model: parameters are idealized and not a substitute for full radiative transfer.
+      </p>
+    </section>
+
+    <section id="references" class="card">
+      <h3>References (Selected)</h3>
+      <ol class="refs">
+        <li>Stephens, G. L. (2005). Cloud feedbacks in the climate system: A critical review. In <em>Journal of Climate</em>.</li>
+        <li>IPCC AR6 WG1 (2021). <em>Climate Change 2021: The Physical Science Basis</em>, Ch. 7 (Clouds & Aerosols).</li>
+        <li>Ramanathan, V. et al. (1989). Cloud?radiative forcing and climate: Results from the Earth Radiation Budget Experiment.</li>
+        <li>Boucher, O. et al. (2013). Clouds and Aerosols. In <em>IPCC AR5 WG1</em>.</li>
+        <li>Hartmann, D. L. (2016). <em>Global Physical Climatology</em> (2nd ed.).</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built for educational purposes. ? <span id="year"></span></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-+bWKmQkuvVZfHlv9oAqm1EXp1XoQ+8Hqv2cTbbCxky8J7YeCIe4m0ZbH8r1D2kSQ" crossorigin="anonymous"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
